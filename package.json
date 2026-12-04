@@ -1,0 +1,13 @@
+{
+  "name": "customer-masterdata",
+  "version": "1.0.0",
+  "description": "HTTP-triggered Azure Functions providing CRUD on customer records keyed by customerNumber",
+  "main": "src/functions/*.js",
+  "scripts": {
+    "start": "func start",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.5.0"
+  }
+}

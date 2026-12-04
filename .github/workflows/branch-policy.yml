@@ -1,0 +1,16 @@
+name: Branch policy
+on:
+  pull_request:
+    branches: [main, dev]
+jobs:
+  enforce:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only dev may merge into main
+        if: github.base_ref == 'main' && github.head_ref != 'dev'
+        run: |
+          echo "Only 'dev' may be merged into 'main'. Feature branches must target 'dev'."
+          exit 1
+      - name: Feature branches must target dev
+        if: github.base_ref == 'main' && github.head_ref == 'dev'
+        run: echo "dev -> main allowed (production release)"
